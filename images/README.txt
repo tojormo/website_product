@@ -1,15 +1,18 @@
 このフォルダに画像ファイルを配置してください。
-各HTMLから src="images/ファイル名.jpg" で参照しています。
+各HTMLからは軽量な WebP（src="images/ファイル名.webp"）を参照しています。
+同名の .jpg は元画像として保管しています（差し替え時は jpg を更新 → WebP に変換）。
 
-使用している画像ファイル名（すべて仮画像の想定）:
-  hero-main.jpg          … トップのメインビジュアル
-  og-image.jpg           … OGP用画像
-  farmer.jpg             … 生産者
-  rice-ear-close.jpg     … 稲穂と青空
-  aerial-fields.jpg      … 特A地区の里山・田園風景
-  misty-fields.jpg       … 霧の朝の田んぼ
-  hands-grain.jpg        … 手のひらの籾
-  sunset-reflection.jpg  … 夕焼けの水鏡
-  harvest-combine.jpg    … 稲刈りの様子
-  bowl-rice.jpg          … ヒノヒカリ（茶碗のごはん）
-  grain-macro.jpg        … 米粒のマクロ
+画像ファイル名（写真の内容がわかる名前）:
+  sunset-paddy               … 夕暮れの田園風景（トップのメインビジュアル）
+  satoyama-combine-harvest   … 里山を背景にした稲刈り（コンバイン）
+  golden-paddy-village       … 黄金色に実った田んぼと集落
+  rice-ear-combine           … 稲穂越しのコンバインと生産者
+  farmer-on-combine          … コンバインに乗る生産者（稲刈りの様子）
+  farmer-in-green-paddy      … 青田で作業する生産者
+  rice-ear-in-hand           … 指先でつまんだ稲穂
+  rice-inspection-trays      … 検査用に並べられた玄米
+  white-rice-grains          … 白米のアップ
+  onigiri                    … おにぎり
+  rice-bowl-steaming         … 湯気の立つ茶碗のごはん（現在未使用）
+  og-image.jpg               … OGP（SNSシェア）用画像 ※jpgのまま使用
+  logo.png                   … ロゴ
