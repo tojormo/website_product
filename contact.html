@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>お問い合わせ | とうじょう米</title>
 <meta name="description" content="とうじょう米へのお問い合わせ、ご購入に関するご案内。商品のご購入はオンラインストア（STORES）にて承っております。">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://store.yamadanishiki.com/contact.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="とうじょう米">
@@ -14,10 +14,16 @@
 <meta property="og:title" content="お問い合わせ | とうじょう米">
 <meta property="og:description" content="とうじょう米へのお問い合わせ、ご購入に関するご案内。商品のご購入はオンラインストア（STORES）にて承っております。">
 <meta property="og:image" content="https://store.yamadanishiki.com/images/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="お問い合わせ | とうじょう米">
 <meta name="twitter:description" content="とうじょう米へのお問い合わせ、ご購入に関するご案内。商品のご購入はオンラインストア（STORES）にて承っております。">
 <meta name="twitter:image" content="https://store.yamadanishiki.com/images/og-image.jpg">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -42,52 +48,102 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
+  "@graph": [
     {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "ホーム",
-      "item": "https://store.yamadanishiki.com/"
+      "@type": "ContactPage",
+      "@id": "https://store.yamadanishiki.com/contact.html#webpage",
+      "url": "https://store.yamadanishiki.com/contact.html",
+      "name": "お問い合わせ | とうじょう米",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@id": "https://store.yamadanishiki.com/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://store.yamadanishiki.com/contact.html#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://store.yamadanishiki.com/images/rice-ear-combine.webp",
+        "width": 1536,
+        "height": 1024
+      },
+      "about": {
+        "@id": "https://store.yamadanishiki.com/#organization"
+      }
     },
     {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "お問い合わせ",
-      "item": "https://store.yamadanishiki.com/contact.html"
+      "@type": "BreadcrumbList",
+      "@id": "https://store.yamadanishiki.com/contact.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://store.yamadanishiki.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "お問い合わせ",
+          "item": "https://store.yamadanishiki.com/contact.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://store.yamadanishiki.com/#website",
+      "url": "https://store.yamadanishiki.com/",
+      "name": "とうじょう米",
+      "inLanguage": "ja",
+      "publisher": {
+        "@id": "https://store.yamadanishiki.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://store.yamadanishiki.com/#organization",
+      "name": "とうじょうRMO",
+      "url": "https://tojormo.com",
+      "telephone": "+81-795-46-2020",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "JP",
+        "addressRegion": "兵庫県",
+        "addressLocality": "加東市",
+        "streetAddress": "岡本247-4"
+      },
+      "brand": {
+        "@id": "https://store.yamadanishiki.com/#brand"
+      }
+    },
+    {
+      "@type": "Brand",
+      "@id": "https://store.yamadanishiki.com/#brand",
+      "name": "とうじょう米",
+      "url": "https://store.yamadanishiki.com/",
+      "logo": "https://store.yamadanishiki.com/images/logo.png"
     }
   ]
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ContactPage",
-  "name": "お問い合わせ | とうじょう米",
-  "url": "https://store.yamadanishiki.com/contact.html",
-  "about": {
-    "@type": "Organization",
-    "@id": "https://store.yamadanishiki.com/#organization",
-    "name": "とうじょうRMO",
-    "url": "https://tojormo.com",
-    "telephone": "+81-795-46-2020",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "JP",
-      "addressRegion": "兵庫県",
-      "addressLocality": "加東市",
-      "streetAddress": "岡本247-4"
-    }
-  }
-}
-</script>
 </head>
 <body>
-<!-- ===== 共通ヘッダー（js/main.js が生成） ===== -->
-<div id="site-header" data-current=""></div>
+<!-- ===== 共通ヘッダー（js/main.js が生成。noscript は JS 無効時用） ===== -->
+<div id="site-header" data-current="">
+  <noscript>
+    <nav aria-label="メインメニュー">
+      <a href="index.html">ホーム</a> ／
+      <a href="products.html">商品一覧</a> ／
+      <a href="tojo-yamadanishiki.html">東条産山田錦とは</a> ／
+      <a href="about.html">特A地区について</a> ／
+      <a href="contact.html">お問い合わせ</a>
+    </nav>
+  </noscript>
+</div>
 
+<main>
 <section class="page-banner">
-  <img fetchpriority="high" src="images/rice-ear-combine.webp" alt="生産者">
+  <img fetchpriority="high" src="images/rice-ear-combine.webp" width="1536" height="1024" alt="稲穂越しに見るコンバインと生産者">
   <div class="page-banner__inner">
     <p class="breadcrumb"><a href="index.html">ホーム</a> ／ お問い合わせ</p>
     <h1>お問い合わせ</h1>
@@ -95,14 +151,14 @@
 </section>
 <div class="contact-grid">
   <div class="contact-card">
-    <h3>ご購入について</h3>
+    <h2>ご購入について</h2>
     <p>商品のご購入・ご注文・お支払い・配送に関するお手続きは、すべてオンラインストア（STORES）にて承っております。ご注文状況の確認や変更も、ストア上のマイページからご確認いただけます。</p>
     <a data-store="base" class="btn btn--store" target="_blank" rel="noopener">STORESストアを見る</a>
   </div>
   <div class="contact-card dark">
-    <h3>その他のお問い合わせ</h3>
+    <h2>その他のお問い合わせ</h2>
     <p>商品に関するご質問、卸・法人のお取引に関するご相談などは、下記のお問い合わせフォームまでご連絡ください。</p>
-    <p style="font-size:0.82rem;">受付時間：平日 9:00〜17:00（土日祝を除く）<br>内容によりご返信までお時間をいただく場合がございます。</p>
+    <p class="contact-card__note">受付時間：平日 9:00〜17:00（土日祝を除く）<br>内容によりご返信までお時間をいただく場合がございます。</p>
   </div>
 </div>
 
@@ -115,9 +171,20 @@
     title="お問い合わせフォーム" loading="lazy">読み込んでいます…</iframe>
   <p class="contact-form__fallback">フォームが表示されない場合は<a href="https://docs.google.com/forms/d/e/1FAIpQLScMm6--JiVlrB4d3QygtO1XCDWVGX-eHOONI5ehdTlb4PRCyQ/viewform" target="_blank" rel="noopener">こちら</a>から開いてください。</p>
 </section>
+</main>
 
-<!-- ===== 共通フッター（js/main.js が生成） ===== -->
-<div id="site-footer" data-image-note="false"></div>
+<!-- ===== 共通フッター（js/main.js が生成。noscript は JS 無効時用） ===== -->
+<div id="site-footer">
+  <noscript>
+    <p>
+      <a href="about.html">特A地区について</a> ／
+      <a href="tojo-yamadanishiki.html">東条産山田錦</a> ／
+      <a href="contact.html">お問い合わせ</a> ／
+      <a href="legal.html">利用規約・プライバシー</a> ／
+      <a href="legal.html#tokushoho">特定商取引法に基づく表記</a>
+    </p>
+  </noscript>
+</div>
 
 <script src="js/config.js"></script>
 <script src="js/main.js"></script>

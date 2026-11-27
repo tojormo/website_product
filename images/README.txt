@@ -14,5 +14,7 @@
   white-rice-grains          … 白米のアップ
   onigiri                    … おにぎり
   rice-bowl-steaming         … 湯気の立つ茶碗のごはん（現在未使用）
-  og-image.jpg               … OGP（SNSシェア）用画像 ※jpgのまま使用
+  og-image.jpg               … OGP（SNSシェア）用画像 1200×630px ※jpgのまま使用
+  icon-192.png               … ファビコン（192px）
+  apple-touch-icon.png       … iPhone ホーム画面用アイコン（180px）
   logo.png                   … ロゴ

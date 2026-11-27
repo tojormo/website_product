@@ -6,16 +6,19 @@
    - ヘッダーのスクロール挙動・モバイルメニュー開閉も担当します。
 
    各 HTML 側の使い方:
-     <div id="site-header" data-current="products"></div>
+     <div id="site-header" data-current="products"> …JS無効時用の <noscript> ナビ… </div>
         ... ページ本文 ...
-     <div id="site-footer"></div>
+     <div id="site-footer"> …JS無効時用の <noscript> リンク… </div>
      <script src="js/config.js"></script>
      <script src="js/main.js"></script>
 
-   data-current : ナビの現在地ハイライト（home / products / about / yamadanishiki）
+   data-current : ナビの現在地（home / products / yamadanishiki / about、該当なしは空）
    data-variant : ヘッダーの見た目
                    （省略時）… 最上部では透明、下にスクロールすると黒に変化
                    "dark"   … 最初から黒で固定（ページ上部に写真がないページ用）
+
+   ※ ナビ項目（NAV_ITEMS）やフッターのリンクを変更したときは、
+     各 HTML の <noscript> 内のリンクもあわせて更新してください。
    ========================================================= */
 (function () {
   "use strict";
@@ -24,48 +27,63 @@
   var STORE_BASE = CFG.base || "#";
   var STORE_ITEMS = CFG.items || {};
 
+  /* ロゴ画像。width / height は画像の実寸（縦横比を先に伝えて読み込み時のずれを防ぐ） */
+  var LOGO = { src: "images/logo.png", width: 1167, height: 340, alt: "とうじょう米" };
+
+  /* 共通ナビ項目 */
+  var NAV_ITEMS = [
+    { key: "home",          href: "index.html",              label: "ホーム" },
+    { key: "products",      href: "products.html",           label: "商品一覧" },
+    { key: "yamadanishiki", href: "tojo-yamadanishiki.html", label: "東条産山田錦とは" },
+    { key: "about",         href: "about.html",              label: "特A地区について" }
+  ];
+
+  /* 何px スクロールしたらヘッダーを黒に切り替えるか */
+  var SCROLL_THRESHOLD = 40;
+
   /* 指定キーの STORES URL を返す（base または商品キー） */
   function storeUrl(key) {
     if (!key || key === "base") return STORE_BASE;
     return STORE_ITEMS[key] || STORE_BASE;
   }
 
-  /* ロゴ画像（images/logo.png） */
   function logoImg(cls) {
-    return '<img class="' + cls + '" src="images/logo.png" alt="とうじょう米">';
+    return '<img class="' + cls + '" src="' + LOGO.src + '" alt="' + LOGO.alt + '"' +
+           ' width="' + LOGO.width + '" height="' + LOGO.height + '">';
   }
 
-  /* 共通ナビ項目 */
-  var NAV_ITEMS = [
-    { key: "home",     href: "index.html",    label: "ホーム" },
-    { key: "products", href: "products.html", label: "商品一覧" },
-    { key: "yamadanishiki", href: "tojo-yamadanishiki.html", label: "東条産山田錦とは" },
-    { key: "about",    href: "about.html",    label: "特A地区について" }
+  function logoLink() {
+    return '<a href="index.html" class="logo" aria-label="とうじょう米 ホーム">' + logoImg('logo-img') + '</a>';
+  }
 
-  ];
+  function storeLink(label, cls) {
+    return '<a href="' + STORE_BASE + '"' + (cls ? ' class="' + cls + '"' : '') +
+           ' target="_blank" rel="noopener">' + label + '</a>';
+  }
 
   /* ---- ヘッダー ---- */
   function buildHeader(current, variant) {
     var headerClass = (variant === "dark")
-        ? "site-header is-fixed-dark"
-        : "site-header";
+      ? "site-header is-fixed-dark"
+      : "site-header";
 
     var navLinks = NAV_ITEMS.map(function (item) {
-      var cls = "navlink" + (item.key === current ? " current" : "");
-      return '<a href="' + item.href + '" class="' + cls + '">' + item.label + '</a>';
+      var isCurrent = item.key === current;
+      return '<a href="' + item.href + '" class="navlink' + (isCurrent ? ' current' : '') + '"' +
+             (isCurrent ? ' aria-current="page"' : '') + '>' + item.label + '</a>';
     }).join("");
 
     return '' +
     '<header class="' + headerClass + '" id="siteHeader">' +
       '<div class="site-header__inner">' +
         '<div class="header-left">' +
-          '<button class="nav-toggle" id="navToggle" aria-label="メニュー"><span></span><span></span><span></span></button>' +
-          '<a href="index.html" class="logo" aria-label="とうじょう米 ホーム">' + logoImg('logo-img') + '</a>' +
+          '<button type="button" class="nav-toggle" id="navToggle" aria-label="メニュー" aria-controls="mobileNav" aria-expanded="false"><span></span><span></span><span></span></button>' +
+          logoLink() +
         '</div>' +
-        '<nav class="header-nav">' + navLinks + '</nav>' +
+        '<nav class="header-nav" aria-label="メインメニュー">' + navLinks + '</nav>' +
         '<div class="header-right">' +
           '<a href="contact.html" class="pill-btn">お問い合わせはこちら</a>' +
-          '<a href="' + STORE_BASE + '" class="pill-btn pill-btn--store" target="_blank" rel="noopener">STORESで購入</a>' +
+          storeLink('STORESで購入', 'pill-btn pill-btn--store') +
         '</div>' +
       '</div>' +
     '</header>';
@@ -78,15 +96,15 @@
     }).join("");
 
     return '' +
-    '<div class="mobile-nav" id="mobileNav">' +
+    '<nav class="mobile-nav" id="mobileNav" aria-label="モバイルメニュー">' +
       '<div class="mobile-nav__top">' +
-        '<a href="index.html" class="logo" aria-label="とうじょう米 ホーム">' + logoImg('logo-img') + '</a>' +
-        '<button class="mobile-nav__close" id="mobileNavClose" aria-label="閉じる">×</button>' +
+        logoLink() +
+        '<button type="button" class="mobile-nav__close" id="mobileNavClose" aria-label="閉じる">×</button>' +
       '</div>' +
       links +
       '<a href="contact.html">お問い合わせ</a>' +
-      '<a href="' + STORE_BASE + '" target="_blank" rel="noopener">STORESで購入</a>' +
-    '</div>';
+      storeLink('STORESで購入') +
+    '</nav>';
   }
 
   /* ---- フッター ---- */
@@ -102,7 +120,7 @@
           '<div class="footer-col">' +
             '<h5>商品</h5>' +
             '<ul>' +
-              '<li><a href="' + STORE_BASE + '" target="_blank" rel="noopener">オンラインストア（STORES）</a></li>' +
+              '<li>' + storeLink('オンラインストア（STORES）') + '</li>' +
             '</ul>' +
           '</div>' +
           '<div class="footer-col">' +
@@ -137,7 +155,7 @@
     });
   }
 
-  /* ヘッダー／フッターのプレースホルダーを実体に置換 */
+  /* ヘッダー／フッターのプレースホルダーを実体に置換（中の <noscript> ごと置き換わる） */
   function injectLayout() {
     var headerRoot = document.getElementById("site-header");
     if (headerRoot) {
@@ -151,45 +169,56 @@
     }
   }
 
-  /* ヘッダーのスクロール挙動・モバイルメニュー開閉 */
-  function initHeaderBehavior() {
+  /* スクロールでヘッダーを透明 → 黒に切り替える */
+  function initHeaderScroll() {
     var header = document.getElementById("siteHeader");
+    if (!header || header.classList.contains("is-fixed-dark")) return;
+
+    var ticking = false;
+    function updateHeader() {
+      ticking = false;
+      header.classList.toggle("is-scrolled", window.scrollY > SCROLL_THRESHOLD);
+    }
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(updateHeader);
+    }
+    updateHeader(); // リロード時・ページ途中から開いた場合にも対応
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  /* モバイルメニューの開閉 */
+  function initMobileNav() {
     var toggle = document.getElementById("navToggle");
     var mobileNav = document.getElementById("mobileNav");
     var mobileClose = document.getElementById("mobileNavClose");
+    if (!toggle || !mobileNav) return;
 
-    /* 何px スクロールしたら黒に切り替えるか */
-      var SCROLL_THRESHOLD = 40;
-      var ticking = false;
-      function updateHeader() {
-        ticking = false;
-        if (!header || header.classList.contains("is-fixed-dark")) return;
-        header.classList.toggle("is-scrolled", window.scrollY > SCROLL_THRESHOLD);
-      }
-      function onScroll() {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(updateHeader);
-      }
-      updateHeader(); // リロード時・ページ途中から開いた場合にも対応
-      window.addEventListener("scroll", onScroll, { passive: true });
+    function setOpen(isOpen) {
+      mobileNav.classList.toggle("open", isOpen);
+      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
 
-    if (toggle && mobileNav) {
-      toggle.addEventListener("click", function () { mobileNav.classList.add("open"); });
+    toggle.addEventListener("click", function () { setOpen(true); });
+    if (mobileClose) {
+      mobileClose.addEventListener("click", function () { setOpen(false); });
     }
-    if (mobileClose && mobileNav) {
-      mobileClose.addEventListener("click", function () { mobileNav.classList.remove("open"); });
-    }
-    if (mobileNav) {
-      Array.prototype.forEach.call(mobileNav.querySelectorAll("a"), function (a) {
-        a.addEventListener("click", function () { mobileNav.classList.remove("open"); });
-      });
-    }
+    Array.prototype.forEach.call(mobileNav.querySelectorAll("a"), function (a) {
+      a.addEventListener("click", function () { setOpen(false); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && mobileNav.classList.contains("open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    injectLayout();          // 1. 共通ヘッダー・フッターを挿入
+    injectLayout();            // 1. 共通ヘッダー・フッターを挿入
     applyStoreLinks(document); // 2. 本文の STORES リンクを設定から反映
-    initHeaderBehavior();    // 3. ヘッダーの挙動を有効化
+    initHeaderScroll();        // 3. ヘッダーのスクロール挙動
+    initMobileNav();           // 4. モバイルメニューの開閉
   });
 })();
